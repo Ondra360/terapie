@@ -1,5 +1,5 @@
 // Obsah webu, historie změn a práce se seznamy.
-import { klicVzhledu, najdi, rozdelKostku, vzhledTextu } from "/lib/texty.js";
+import { klicVzhledu, najdi, rozdelKostku, vzhledTextu } from "./lib/texty.js";
 import { KOSTKY } from "./kostky.js";
 
 export const CASTI = {

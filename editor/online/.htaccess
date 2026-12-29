@@ -1,0 +1,7 @@
+DirectoryIndex index.php
+# Po každé úpravě editoru ať si prohlížeč vezme novou verzi
+<FilesMatch "\.(js|css)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache"
+  </IfModule>
+</FilesMatch>

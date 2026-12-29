@@ -1,5 +1,7 @@
 import { kostkaOkolo } from "./kostky.js";
 import { vytvorNabidku } from "./nabidka.js";
+import { sluc, stejne } from "./lib/slouceni.js";
+import { zeSouboru } from "./lib/soubory.js";
 import { rozdel, seznam, vytvorObsah } from "./obsah.js";
 import { vytvorPanely } from "./panely.js";
 import { vytvorPlatno } from "./platno.js";
@@ -9,12 +11,18 @@ import { vytvorZverejneni } from "./zverejneni.js";
 
 const $ = (vyber) => document.querySelector(vyber);
 
-async function volej(metoda, adresa, telo) {
-  const odpoved = await fetch(adresa, { method: metoda, headers: { "X-Editor": "1" }, body: telo });
-  const data = await odpoved.json().catch(() => ({}));
-  if (!odpoved.ok) throw new Error(data.chyba ?? "Editor neodpovídá. Je ještě otevřené okno, ve kterém běží?");
+// Stejné akce umí editor v počítači (server.mjs) i na internetu (online/api)
+const adresaAkce = (akce, parametry) => `api/?${new URLSearchParams({ akce, ...parametry })}`;
+
+async function volej(metoda, akce, { telo, ...parametry } = {}) {
+  const odpoved = await fetch(adresaAkce(akce, parametry), { method: metoda, headers: { "X-Editor": "1" }, body: telo instanceof Blob ? telo : JSON.stringify(telo) }).catch(() => null);
+  const data = await odpoved?.json().catch(() => null);
+  if (!odpoved?.ok || !data) throw new Error(data?.chyba ?? "Editor neodpovídá. Zkontroluj internet a zkus to znovu.");
   return data;
 }
+
+// Stránka tak, jak je na webu: { zmena, data }
+const nactiWeb = ({ zmena, soubory }) => ({ zmena, data: Object.fromEntries(Object.entries(soubory).map(([nazev, text]) => [nazev, zeSouboru(text)])) });
 
 let casovac;
 function oznam(text, { vratit = false } = {}) {
@@ -26,20 +34,24 @@ function oznam(text, { vratit = false } = {}) {
   casovac = setTimeout(() => obal.classList.remove("videt"), 6000);
 }
 
-const start = await volej("GET", "/api/obsah").catch((chyba) => {
+const start = await volej("GET", "obsah").catch((chyba) => {
   $("#stojan").append(h("p", { class: "kde" }, chyba.message));
   throw chyba;
 });
 
+const web = nactiWeb(start.web);
+const fotky = new Set(start.fotky); // nahrané fotky, které ještě nejsou na webu
+
 const app = {
-  obsah: vytvorObsah(start.obsah),
-  vykreslovac: vytvorVykreslovac(start),
+  // Rozdělané úpravy se postaví na to, co je na webu teď
+  obsah: vytvorObsah(start.koncept ? sluc(start.koncept.zaklad, start.koncept.obsah, web.data) : structuredClone(web.data)),
+  vykreslovac: vytvorVykreslovac(start, fotky, (jmeno) => new URL(adresaAkce("fotka", { jmeno }), location.href).href.replaceAll("&", "&amp;")),
   vybrano: null,
   otevrene: [], // které workshopy jsou rozbalené
   rezim: "uprava",
   aktivniZalozka: "prvek",
   verze: start.verze, // uložené podoby stránky, od nejnovější
-  naWebu: start.puvodni, // stránka tak, jak je na webu
+  web,
   oznam,
 
   /* ---------- změny ---------- */
@@ -62,7 +74,7 @@ const app = {
     $("#vpred").disabled = !app.obsah.lzeVpred || app.rezim !== "uprava";
     const { neulozeno } = app.obsah;
     $("#ulozit").disabled = !neulozeno;
-    const jineNezWeb = JSON.stringify(app.obsah.data) !== JSON.stringify(app.naWebu);
+    const jineNezWeb = !stejne(app.obsah.data, app.web.data);
     $("#zverejnit").disabled = !jineNezWeb;
     $("#stav").textContent = app.zverejneni.nahravaSe ? "Nahrává se na web…" : neulozeno ? "Neuložené změny" : jineNezWeb ? "Uloženo, na webu ještě ne" : "Stejné jako na webu";
   },
@@ -219,10 +231,10 @@ const app = {
       try {
         oznam("Nahrávám fotku…");
         const { data, pripona } = await zmensi(soubor);
-        const jmeno = soubor.name.replace(/\.\w+$/, "") + pripona;
-        const { src } = await volej("POST", `/api/fotka?jmeno=${encodeURIComponent(jmeno)}`, data);
+        const { nazev } = await volej("POST", "fotka", { jmeno: nazevSouboru(soubor.name) + pripona, telo: data });
+        fotky.add(nazev);
         const nova = !app.obsah.najdi(cesta).src;
-        app.zmen(null, () => app.obsah.nastav(`${cesta}.src`, src));
+        app.zmen(null, () => app.obsah.nastav(`${cesta}.src`, `/img/${nazev}`));
         oznam(`${nova ? "Fotka je na stránce" : "Fotka je vyměněná"} (${Math.round(data.size / 1024)} kB). Doplň ještě její popis.`, { vratit: true });
       } catch (chyba) {
         oznam(chyba.message);
@@ -236,11 +248,11 @@ const app = {
   async uloz({ ticho = false } = {}) {
     if (!app.obsah.neulozeno) return true;
     try {
-      ({ verze: app.verze } = await volej("PUT", "/api/obsah", JSON.stringify(app.obsah.data)));
+      ({ verze: app.verze } = await volej("PUT", "obsah", { telo: { obsah: app.obsah.data, zaklad: app.web.data } }));
       app.obsah.oznacUlozene();
       app.poZmene();
       if (app.aktivniZalozka === "historie") obnovPanel();
-      if (!ticho) oznam("Uloženo v tomhle počítači. Na web to pošleš tlačítkem Zveřejnit.");
+      if (!ticho) oznam("Uloženo. Na web to pošleš tlačítkem Zveřejnit.");
       return true;
     } catch (chyba) {
       oznam(`Neuložilo se. ${chyba.message}`);
@@ -248,26 +260,30 @@ const app = {
     }
   },
   // Uložená stránka se právě dostala na web
-  jeNaWebu(verze) {
-    app.naWebu = structuredClone(app.obsah.data);
+  jeNaWebu({ zmena, verze, fotky: zbyle }) {
+    app.web = { zmena, data: structuredClone(app.obsah.data) };
     app.verze = verze;
+    fotky.clear();
+    zbyle.forEach((jmeno) => fotky.add(jmeno));
     app.poZmene();
     if (app.aktivniZalozka === "historie") obnovPanel();
   },
-  // Na webu mezitím někdo něco změnil: vezme odtud novou podobu spojenou s rozdělanými úpravami
-  async nactiZnovu() {
-    const { obsah, puvodni } = await volej("GET", "/api/obsah");
-    app.naWebu = puvodni;
+  // Na webu mezitím přibyla jiná verze: spojí ji s rozdělanými úpravami. Vrátí, jestli se tím stránka změnila.
+  async spojSWebem(novy) {
+    const puvodni = app.web.data;
+    app.web = nactiWeb(novy);
+    if (stejne(puvodni, app.web.data)) return false;
     app.obsah.zapamatuj();
-    app.obsah.nahrad(obsah);
-    app.obsah.oznacUlozene();
+    app.obsah.nahrad(sluc(puvodni, app.obsah.data, app.web.data));
     app.vybrano = null;
     app.prekresli({ vynut: true });
+    if (!(await app.uloz({ ticho: true }))) throw new Error("Spojené úpravy se nepodařilo uložit.");
+    return true;
   },
 
   /* ---------- historie ---------- */
   async zapisPodobu(nazev) {
-    ({ verze: app.verze } = await volej("POST", `/api/verze?nazev=${encodeURIComponent(nazev)}`, JSON.stringify(app.obsah.data)));
+    ({ verze: app.verze } = await volej("POST", "verze", { nazev, telo: app.obsah.data }));
     obnovPanel();
   },
   async zapamatujPodobu(nazev) {
@@ -281,7 +297,7 @@ const app = {
   // Nahradí celou stránku. Neuložená práce se předtím schová do historie, takže se nic neztratí.
   async nahradStranku(nacti, zprava) {
     try {
-      const nova = { ...app.naWebu, ...(await nacti()) };
+      const nova = { ...app.web.data, ...(await nacti()) };
       if (app.obsah.neulozeno) await app.zapisPodobu("Před návratem");
       app.platno.odZacatku();
       app.obsah.zapamatuj();
@@ -294,8 +310,8 @@ const app = {
       oznam(`Nepovedlo se to vrátit. ${chyba.message}`);
     }
   },
-  naZacatek: () => app.nahradStranku(() => app.naWebu, "Stránka je zase jako na webu."),
-  vratVerzi: ({ id, nazev }) => app.nahradStranku(async () => (await volej("GET", `/api/verze?id=${id}`)).obsah, `Vráceno: ${nazev ?? "uložená podoba"}.`),
+  naZacatek: () => app.nahradStranku(() => app.web.data, "Stránka je zase jako na webu."),
+  vratVerzi: ({ id, nazev }) => app.nahradStranku(async () => (await volej("GET", "verze", { id })).obsah, `Vráceno: ${nazev ?? "uložená podoba"}.`),
 
   // Okno „Kam má odkaz vést“. Vrátí adresu, "" pro odebrání odkazu, nebo null, když si to člověk rozmyslí.
   zeptejSeNaCil(puvodni) {
@@ -330,6 +346,10 @@ function obnovPanel() {
   $("#obsah-panelu").replaceChildren(...panely[app.aktivniZalozka]().flat().filter(Boolean));
 }
 
+// „Léto na Větrníku.HEIC“ → „leto-na-vetrniku“
+const nazevSouboru = (puvodni) =>
+  puvodni.replace(/\.\w+$/, "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 60).replace(/^-|-$/g, "") || "fotka";
+
 // Fotky z mobilu mívají i 8 MB. Na web stačí 1600 px.
 async function zmensi(soubor) {
   const obraz = await createImageBitmap(soubor).catch(() => {
@@ -359,6 +379,12 @@ const panely = vytvorPanely(app);
 $("#zpet").append(ikona("zpet"));
 $("#vpred").append(ikona("vpred"));
 $("#historie").prepend(ikona("hodiny"));
+$("#odhlasit").append(ikona("odhlasit"));
+$("#odhlasit").hidden = !start.prihlaseni;
+$("#odhlasit").addEventListener("click", async () => {
+  if (!(await app.uloz({ ticho: true }))) return;
+  await volej("POST", "odhlasit").then(() => location.reload(), (chyba) => oznam(chyba.message));
+});
 $("#historie").addEventListener("click", () => app.zalozka(app.aktivniZalozka === "historie" ? "prvek" : "historie"));
 $("#zpet").addEventListener("click", () => app.historie("zpet"));
 $("#vpred").addEventListener("click", () => app.historie("vpred"));

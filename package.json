@@ -5,7 +5,8 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "editor": "node editor/server.mjs"
+    "editor": "node editor/server.mjs",
+    "test": "node scripts/sestav-editor.mjs && node --test"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
