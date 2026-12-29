@@ -1,5 +1,5 @@
 <?php
-// Editor webu na internetu: zuzanaterapie.cz/editor/. Bez hesla ukáže jen přihlášení.
+// Editor webu na internetu: zuzanaterapie.cz/editor/. Při každém otevření chce heslo.
 declare(strict_types=1);
 
 require __DIR__ . '/soukrome/spolecne.php';
@@ -23,8 +23,7 @@ if (!nastaveni()) {
         http_response_code($e->getCode());
         $hlaska = $e->getMessage();
     }
-} elseif (prihlasen()) {
-    prihlas(); // kdo editor používá, toho neodhlásí
+} elseif (vstup()) {
     readfile(SOUKROME . '/editor.html');
     exit;
 }
