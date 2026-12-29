@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Editor webu – Zuzana Krásová</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/editor/styl.css" />
+  </head>
+  <body>
+    <header class="lista">
+      <strong class="nazev">Editor webu</strong>
+      <div class="prepinac" id="rezim" role="group" aria-label="Režim">
+        <button type="button" data-rezim="uprava" aria-pressed="true">Upravit</button>
+        <button type="button" data-rezim="ostra" aria-pressed="false">Prohlédnout</button>
+      </div>
+      <div class="prepinac" id="sirka" role="group" aria-label="Velikost náhledu">
+        <button type="button" data-sirka="1280" aria-pressed="true">Počítač</button>
+        <button type="button" data-sirka="820" aria-pressed="false">Tablet</button>
+        <button type="button" data-sirka="390" aria-pressed="false">Mobil</button>
+      </div>
+      <span class="mezera"></span>
+      <span class="stav" id="stav" role="status"></span>
+      <div class="dvojice">
+        <button type="button" class="ikona" id="zpet" aria-label="Zpět" title="Zpět (Ctrl+Z)"></button>
+        <button type="button" class="ikona" id="vpred" aria-label="Znovu" title="Znovu (Ctrl+Y)"></button>
+      </div>
+      <button type="button" class="tlacitko" id="historie" aria-pressed="false"><span>Historie</span></button>
+      <button type="button" class="tlacitko" id="ulozit" title="Uložit v tomhle počítači (Ctrl+S)">Uložit</button>
+      <button type="button" class="tlacitko hlavni" id="zverejnit">Zveřejnit</button>
+    </header>
+    <main class="plocha">
+      <section class="stojan" id="stojan" aria-label="Stránka"></section>
+      <aside class="panel" aria-label="Nastavení">
+        <div class="zalozky" role="tablist">
+          <button type="button" role="tab" data-zalozka="prvek" aria-controls="obsah-panelu">Prvek</button>
+          <button type="button" role="tab" data-zalozka="menu" aria-controls="obsah-panelu">Menu</button>
+          <button type="button" role="tab" data-zalozka="casti" aria-controls="obsah-panelu">Části</button>
+          <button type="button" role="tab" data-zalozka="web" aria-controls="obsah-panelu">Celý web</button>
+        </div>
+        <div class="obsah-panelu" id="obsah-panelu" role="tabpanel"></div>
+      </aside>
+    </main>
+    <div class="oznameni" id="oznameni" role="status"></div>
+    <div class="nabidka" id="nabidka" popover aria-label="Co přidat"></div>
+    <dialog id="zverejneni"></dialog>
+    <dialog id="odkaz">
+      <h2>Odkaz</h2>
+      <form method="dialog">
+        <div id="cil-odkazu"></div>
+        <div class="akce">
+          <button class="tlacitko hlavni" value="pouzit">Použít</button>
+          <button class="tlacitko" value="zrusit">Zrušit</button>
+          <button class="tlacitko nebezpecne" value="odebrat" id="odebrat-odkaz">Odebrat odkaz</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="/knihovny/nunjucks.js"></script>
+    <script type="module" src="/editor/editor.js"></script>
+  </body>
+</html>

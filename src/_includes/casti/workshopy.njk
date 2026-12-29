@@ -1,0 +1,38 @@
+<section class="workshops"{{ "workshopy" | oblast | safe }} id="workshopy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">{{ "workshopy.title" | text(blok=true) | safe }}</h2>
+      <p>{{ "workshopy.text" | radek(blok=true) | safe }}</p>
+      {{ "stranka.mista.workshopy-nahore.bloky" | kostky | safe }}
+    </div>
+    <div class="workshop-grid">
+      {% for workshop in workshopy.workshops %}
+      {% set w = "workshopy.workshops." ~ loop.index0 %}
+      <article class="workshop workshop-inline"{{ w | polozka | safe }}>
+        <details>
+          <summary>
+            <span class="workshop-number" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span
+            ><span class="workshop-summary-title">{{ (w ~ ".title") | text(blok=true, napoveda="Název workshopu") | safe }}</span
+            ><span class="workshop-card-teaser">{{ (w ~ ".teaser") | text(blok=true, napoveda="Krátký popis") | safe }}</span>
+            {{ (w ~ ".uvod.bloky") | kostky | safe }}
+          </summary>
+          <div class="workshop-inline-content">
+            <h3 class="workshop-doc-title">{{ (w ~ ".detailTitle") | text(blok=true, nahrada=w ~ ".title") | safe }}</h3>
+            <div class="workshop-detail-content">
+              {% if workshop.lead or editor %}<p class="workshop-detail-lead">{{ (w ~ ".lead") | radek(blok=true, napoveda="Zvýrazněný úvod") | safe }}</p>{% endif %}
+              {{ (w ~ ".text") | odstavce("workshop") | safe }}
+              {% for section in workshop.sections %}
+              {% set kapitola = w ~ ".sections." ~ loop.index0 %}
+              <h3{{ kapitola | polozka | safe }}>{{ (kapitola ~ ".title") | text(blok=true, napoveda="Nadpis") | safe }}</h3>
+              {{ (kapitola ~ ".text") | odstavce("dlazdice" if section.tiles else "workshop") | safe }}
+              {% endfor %}
+              {{ (w ~ ".bloky") | kostky | safe }}
+            </div>
+          </div>
+        </details>
+      </article>
+      {% endfor %}
+    </div>
+    {{ "stranka.mista.workshopy.bloky" | kostky | safe }}
+  </div>
+</section>

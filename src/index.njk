@@ -16,8 +16,10 @@
       rel="stylesheet"
     />
     <style>
-{% inline "src/css/style.css" %}
+{{ "src/css/style.css" | soubor | safe }}
+{{ "src/css/kostky.css" | soubor | safe }}
     </style>
+    {{ vzhled | motiv | safe }}
   </head>
   <body>
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
@@ -25,7 +27,7 @@
       <nav class="nav wrap" aria-label="Hlavní navigace">
         <a class="brand" href="#domu" aria-label="{{ web.brand }}, úvodní stránka"
           ><span class="brand-mark" aria-hidden="true"><svg class="brand-butterfly" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 13.5c-1.7-2.4-4.2-3.6-5.5-2.8-1.3.8.3 3.5 2.4 4.5m5.1-1.7c1.7-2.4 4.2-3.6 5.5-2.8 1.3.8-.3 3.5-2.4 4.5M16 16c-1.8-.7-3.5-.2-3.7 1-.2 1.3 1.6 2.5 3.4 2m.6-3c1.8-.7 3.5-.2 3.7 1 .2 1.3-1.6 2.5-3.4 2M16 12v11m0-8.7-1.8-1.5m1.8 1.5 1.8-1.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg></span
-          ><span class="brand-name">{{ web.brand }}<small>{{ web.brandSub }}</small></span></a
+          ><span class="brand-name">{{ "web.brand" | text | safe }}<small>{{ "web.brandSub" | text | safe }}</small></span></a
         >
         <button
           class="menu-toggle"
@@ -37,234 +39,24 @@
         </button>
         <div class="nav-links" id="nav-links">
           {%- for item in web.menu -%}
-          <a{% if loop.last %} class="nav-cta"{% endif %} href="{{ item.url }}">{{ item.label }}</a>
+          {%- set odkazMenu = "web.menu." ~ loop.index0 -%}
+          <a{% if loop.last %} class="nav-cta"{% endif %}{{ (odkazMenu ~ ".url") | odkaz | safe }}{{ odkazMenu | polozka | safe }}>{{ (odkazMenu ~ ".label") | text | safe }}</a>
           {%- endfor -%}
         </div>
       </nav>
     </header>
     <main>
-      <section class="hero" id="domu">
-        <div class="hero-aurora" aria-hidden="true">
-          <i></i><i></i><i></i><span class="orbit-dot one"></span><span class="orbit-dot two"></span
-          ><span class="orbit-dot three"></span>
-        </div>
-        <svg
-          class="hero-art left"
-          data-parallax="0.12"
-          viewBox="0 0 180 180"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M28 144c32-16 54-18 77-8 19 8 31 9 49-1"
-            stroke="#b8cdbc"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M50 135c15-17 24-34 27-58 18 16 26 30 28 49M74 102c-13-5-22-13-29-26 17 2 30 8 39 20M89 119c9-14 22-22 38-25-5 15-16 26-34 33"
-            stroke="#d1b77c"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <svg
-          class="hero-art"
-          data-parallax="0.2"
-          viewBox="0 0 240 190"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path
-            d="M10 153c31-12 57-11 84 0 23 9 45 8 67-2 21-10 41-11 69-2"
-            stroke="#9fbaa7"
-            stroke-width="2"
-            stroke-linecap="round"
-          />
-          <path
-            d="M26 154c33-26 59-36 87-29 25 7 42 2 68-17 13 20 26 34 44 46"
-            stroke="#bfd1c4"
-            stroke-width="1.5"
-          />
-          <path
-            d="M130 119v-64m0 0c-22 13-32 28-37 48h37m0-48c18 13 27 28 32 48h-32m0-48 11 48"
-            stroke="#738e7e"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-          <path d="M117 119h27" stroke="#c7a864" stroke-width="3" stroke-linecap="round" />
-        </svg>
-        <div class="hero-inner">
-          <div class="eyebrow">{{ uvod.eyebrow }}</div>
-          <h1 class="serif">{{ uvod.title }}<br /><em>{{ uvod.titleItalic }}</em></h1>
-          <p class="hero-copy">{{ uvod.text | mdi | safe }}</p>
-          <div class="hero-actions">
-            <a class="btn" href="{{ uvod.button1.url }}">{{ uvod.button1.label }}</a
-            ><a class="btn btn-quiet" href="{{ uvod.button2.url }}">{{ uvod.button2.label }}</a>
-          </div>
-        </div>
-        <div class="hero-note"><br /><br /></div>
-      </section>
-      <section class="intro wrap" id="uvod">
-        <div class="intro-grid">
-          <div class="intro-visual">
-            <img class="profile-photo" src="{{ uvod.photo.src }}" alt="{{ uvod.photo.alt }}" loading="lazy" />
-          </div>
-          <div class="intro-copy">
-            <p class="lead">{{ uvod.lead | mdi | safe }}</p>
-          </div>
-        </div>
-      </section>
-      <section class="offer pathways" id="terapie">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 class="serif">{{ rozcestnik.title }}</h2>
-            <p>{{ rozcestnik.text | mdi | safe }}</p>
-          </div>
-          <div class="services">
-            {% for card in rozcestnik.cards %}
-            <article class="service">
-              <div class="service-icon" aria-hidden="true">{{ card.icon }}</div>
-              <h3 class="serif">{{ card.title }}</h3>
-              <p>{{ card.text | mdi | safe }}</p>
-              <a class="tiny-link" href="{{ card.link.url }}">{{ card.link.label }} <span>→</span></a>
-            </article>
-            {% endfor %}
-          </div>
-        </div>
-      </section>
-      <section class="approach" id="teens">
-        <div class="wrap approach-grid">
-          <div class="approach-copy">
-            <div class="eyebrow">{{ teens.eyebrow }}</div>
-            <h2 class="serif">{{ teens.title }}</h2>
-            {% for topic in teens.topics %}
-            <p><span class="colorfortext" aria-hidden="true">✧</span> {{ topic | mdi | safe }}</p>
-            {% endfor %}
-          </div>
-          <figure class="approach-art approach-photo">
-            <img src="{{ teens.photo.src }}" alt="{{ teens.photo.alt }}" loading="lazy" />
-          </figure>
-        </div>
-      </section>
-      <section class="offer prose-section children-section" id="deti">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">{{ deti.eyebrow }}</div>
-            <h2 class="serif">{{ deti.title }}</h2>
-            {{ deti.intro | md | safe }}
-          </div>
-          <div class="services">
-            <article class="service">
-              {{ deti.text | mdCard | safe }}
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="offer prose-section parents-section" id="rodice">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">{{ rodice.eyebrow }}</div>
-            <h2 class="serif">{{ rodice.title }}</h2>
-          </div>
-          <div class="services">
-            <article class="service">
-              {{ rodice.text | mdCard | safe }}
-              {% for point in rodice.points %}
-              <p class="has-accent-marker"><span class="text-accent" aria-hidden="true">✧</span> {{ point | mdi | safe }}</p>
-              {% endfor %}
-              {% if rodice.note %}<p class="has-accent-marker">{{ rodice.note | mdi | safe }}</p>{% endif %}
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="workshops" id="workshopy">
-        <div class="wrap">
-          <div class="section-head">
-            <h2 class="serif">{{ workshopy.title }}</h2>
-            <p>{{ workshopy.text | mdi | safe }}</p>
-          </div>
-          <div class="workshop-grid">
-            {% for workshop in workshopy.workshops %}
-            <article class="workshop workshop-inline">
-              <details>
-                <summary>
-                  <span class="workshop-number" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</span
-                  ><span class="workshop-summary-title">{{ workshop.title }}</span
-                  ><span class="workshop-card-teaser">{{ workshop.teaser }}</span>
-                </summary>
-                <div class="workshop-inline-content">
-                  <h3 class="workshop-doc-title">{{ workshop.detailTitle or workshop.title }}</h3>
-                  <div class="workshop-detail-content">
-                    {% if workshop.lead %}<p class="workshop-detail-lead">{{ workshop.lead | mdi | safe }}</p>{% endif %}
-                    {{ workshop.text | mdWorkshop | safe }}
-                    {% for section in workshop.sections %}
-                    <h3>{{ section.title }}</h3>
-                    {{ section.text | mdWorkshop(section.tiles) | safe }}
-                    {% endfor %}
-                  </div>
-                </div>
-              </details>
-            </article>
-            {% endfor %}
-          </div>
-        </div>
-      </section>
-      <section class="offer" id="cena">
-        <div class="wrap">
-          <div class="section-head">
-            <div class="eyebrow">{{ cena.eyebrow }}</div>
-            <h2 class="serif">{{ cena.title }}</h2>
-          </div>
-          <div class="services">
-            <article class="service">
-              {{ cena.therapy | mdCard | safe }}
-            </article>
-            <article class="service">
-              <h3 class="serif">{{ cena.workshopsTitle }}</h3>
-              {{ cena.workshops | mdCard | safe }}
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="intro wrap" id="o-mne">
-        <div class="intro-grid about-grid">
-          <div class="intro-visual room-visual">
-            <img class="profile-photo" src="{{ omne.photo.src }}" alt="{{ omne.photo.alt }}" loading="lazy" />
-          </div>
-          <div class="intro-copy">
-            <div class="eyebrow">{{ omne.eyebrow }}</div>
-            {{ omne.text | md | safe }}
-          </div>
-        </div>
-      </section>
-      <section class="contact" id="kontakt">
-        <div class="wrap contact-inner">
-          <div class="eyebrow">{{ kontakt.eyebrow }}</div>
-          <h2 class="serif">{{ kontakt.title }}</h2>
-          <div class="contact-whatsapp">
-            <p>{{ kontakt.text | mdi | safe }}</p>
-            <a
-              class="btn btn-whatsapp"
-              href="https://wa.me/{{ kontakt.phone | tel | replace("+", "") }}"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Napsat mi na WhatsApp"
-              >{{ kontakt.whatsappLabel }}</a
-            >
-          </div>
-          <div class="contact-row">
-            <a class="btn" href="mailto:{{ kontakt.email }}">{{ kontakt.email }}</a
-            ><a class="btn btn-quiet" href="tel:{{ kontakt.phone | tel }}">{{ kontakt.phone }}</a>
-          </div>
-        </div>
-      </section>
+      {% include "casti/domu.njk" %}
+      {% for id in stranka.poradi %}
+      {% if id not in stranka.skryte %}
+      {% set cast = stranka.vlastni[id] %}
+      {% if cast %}{% include "casti/vlastni.njk" %}{% else %}{% include "casti/" + id + ".njk" ignore missing %}{% endif %}
+      {% endif %}
+      {% endfor %}
     </main>
     <footer>
       <div class="wrap footer-inner">
-        <span class="footer-brand">{{ web.brand }}</span><span>{{ web.footer }}</span
+        <span class="footer-brand">{{ web.brand }}</span><span>{{ "web.footer" | text | safe }}</span
         ><span
           ><a
             class="footer-credit"
@@ -277,7 +69,7 @@
       </div>
     </footer>
     <script>
-{% inline "src/js/main.js" %}
+{{ "src/js/main.js" | soubor | safe }}
     </script>
   </body>
 </html>

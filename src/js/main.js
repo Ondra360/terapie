@@ -89,7 +89,7 @@ document.querySelectorAll("[data-parallax]").forEach((item) => {
     { passive: true },
   );
 });
-document.querySelectorAll(".workshop-inline details").forEach((details) => {
+document.querySelectorAll(".workshop-inline > details").forEach((details) => {
   const card = details.closest(".workshop-inline");
   details.addEventListener("toggle", () => card.classList.toggle("is-open", details.open));
 });

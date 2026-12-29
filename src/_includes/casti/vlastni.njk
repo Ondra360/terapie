@@ -1,0 +1,40 @@
+{# Část přidaná v editoru. druh: "text", "fotka" nebo "karty" #}
+{% set c = "stranka.vlastni." ~ id %}
+{% if cast.druh == "fotka" %}
+<section class="intro wrap"{{ id | oblast | safe }} id="{{ id }}">
+  <div class="intro-grid about-grid">
+    <div class="intro-visual room-visual">
+      {% if cast.photo.src or editor %}<img class="profile-photo"{{ (c ~ ".photo") | fotka | safe }} loading="lazy" />{% endif %}
+    </div>
+    <div class="intro-copy">
+      <h2 class="serif">{{ (c ~ ".title") | text(blok=true, napoveda="Nadpis") | safe }}</h2>
+      {{ (c ~ ".text") | odstavce | safe }}
+      {{ (c ~ ".bloky") | kostky | safe }}
+    </div>
+  </div>
+  {{ (c ~ ".dole.bloky") | kostky | safe }}
+</section>
+{% else %}
+<section class="offer{% if cast.druh == "text" %} prose-section{% endif %}"{{ id | oblast | safe }} id="{{ id }}">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">{{ (c ~ ".title") | text(blok=true, napoveda="Nadpis") | safe }}</h2>
+      {{ (c ~ ".text") | odstavce | safe }}
+      {{ (c ~ ".bloky") | kostky | safe }}
+    </div>
+    {% if cast.druh == "karty" %}
+    <div class="services">
+      {% for card in cast.cards %}
+      {% set karta = c ~ ".cards." ~ loop.index0 %}
+      <article class="service"{{ karta | polozka | safe }}>
+        <h3 class="serif">{{ (karta ~ ".title") | text(blok=true, napoveda="Nadpis") | safe }}</h3>
+        {{ (karta ~ ".text") | odstavce("karta") | safe }}
+        {{ (karta ~ ".bloky") | kostky | safe }}
+      </article>
+      {% endfor %}
+    </div>
+    {{ (c ~ ".dole.bloky") | kostky | safe }}
+    {% endif %}
+  </div>
+</section>
+{% endif %}

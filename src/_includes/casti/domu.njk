@@ -1,0 +1,65 @@
+<section class="hero"{{ "domu" | oblast | safe }} id="domu">
+  <div class="hero-aurora" aria-hidden="true">
+    <i></i><i></i><i></i><span class="orbit-dot one"></span><span class="orbit-dot two"></span
+    ><span class="orbit-dot three"></span>
+  </div>
+  <svg
+    class="hero-art left"
+    data-parallax="0.12"
+    viewBox="0 0 180 180"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M28 144c32-16 54-18 77-8 19 8 31 9 49-1"
+      stroke="#b8cdbc"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M50 135c15-17 24-34 27-58 18 16 26 30 28 49M74 102c-13-5-22-13-29-26 17 2 30 8 39 20M89 119c9-14 22-22 38-25-5 15-16 26-34 33"
+      stroke="#d1b77c"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <svg
+    class="hero-art"
+    data-parallax="0.2"
+    viewBox="0 0 240 190"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M10 153c31-12 57-11 84 0 23 9 45 8 67-2 21-10 41-11 69-2"
+      stroke="#9fbaa7"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+    <path
+      d="M26 154c33-26 59-36 87-29 25 7 42 2 68-17 13 20 26 34 44 46"
+      stroke="#bfd1c4"
+      stroke-width="1.5"
+    />
+    <path
+      d="M130 119v-64m0 0c-22 13-32 28-37 48h37m0-48c18 13 27 28 32 48h-32m0-48 11 48"
+      stroke="#738e7e"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path d="M117 119h27" stroke="#c7a864" stroke-width="3" stroke-linecap="round" />
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">{{ "uvod.eyebrow" | text(blok=true) | safe }}</div>
+    <h1 class="serif">{{ "uvod.title" | text | safe }}<br /><em>{{ "uvod.titleItalic" | text | safe }}</em></h1>
+    <p class="hero-copy">{{ "uvod.text" | radek(blok=true) | safe }}</p>
+    <div class="hero-actions">
+      <a class="btn" {{ "uvod.button1.url" | odkaz | safe }}>{{ "uvod.button1.label" | text | safe }}</a
+      ><a class="btn btn-quiet" {{ "uvod.button2.url" | odkaz | safe }}>{{ "uvod.button2.label" | text | safe }}</a>
+    </div>
+    {{ "stranka.mista.domu.bloky" | kostky | safe }}
+  </div>
+  <div class="hero-note"><br /><br /></div>
+</section>

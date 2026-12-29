@@ -1,0 +1,21 @@
+<section class="offer"{{ "cena" | oblast | safe }} id="cena">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">{{ "cena.eyebrow" | text(blok=true) | safe }}</div>
+      <h2 class="serif">{{ "cena.title" | text(blok=true) | safe }}</h2>
+      {{ "stranka.mista.cena-nahore.bloky" | kostky | safe }}
+    </div>
+    <div class="services">
+      <article class="service">
+        {{ "cena.therapy" | odstavce("karta") | safe }}
+        {{ "stranka.mista.cena-terapie.bloky" | kostky | safe }}
+      </article>
+      <article class="service">
+        <h3 class="serif">{{ "cena.workshopsTitle" | text(blok=true) | safe }}</h3>
+        {{ "cena.workshops" | odstavce("karta") | safe }}
+        {{ "stranka.mista.cena-workshopy.bloky" | kostky | safe }}
+      </article>
+    </div>
+    {{ "stranka.mista.cena.bloky" | kostky | safe }}
+  </div>
+</section>

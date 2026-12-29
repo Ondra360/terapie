@@ -1,0 +1,22 @@
+<section class="offer pathways"{{ "terapie" | oblast | safe }} id="terapie">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="serif">{{ "rozcestnik.title" | text(blok=true) | safe }}</h2>
+      <p>{{ "rozcestnik.text" | radek(blok=true) | safe }}</p>
+      {{ "stranka.mista.terapie-nahore.bloky" | kostky | safe }}
+    </div>
+    <div class="services">
+      {% for card in rozcestnik.cards %}
+      {% set karta = "rozcestnik.cards." ~ loop.index0 %}
+      <article class="service"{{ karta | polozka | safe }}>
+        <div class="service-icon" aria-hidden="true">{{ (karta ~ ".icon") | text(napoveda="✧") | safe }}</div>
+        <h3 class="serif">{{ (karta ~ ".title") | text(blok=true, napoveda="Nadpis") | safe }}</h3>
+        <p>{{ (karta ~ ".text") | radek(blok=true) | safe }}</p>
+        {{ (karta ~ ".bloky") | kostky | safe }}
+        <a class="tiny-link"{{ (karta ~ ".link.url") | odkaz | safe }}>{{ (karta ~ ".link.label") | text(napoveda="Text odkazu") | safe }} <span>→</span></a>
+      </article>
+      {% endfor %}
+    </div>
+    {{ "stranka.mista.terapie.bloky" | kostky | safe }}
+  </div>
+</section>
