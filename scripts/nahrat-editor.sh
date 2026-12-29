@@ -24,13 +24,6 @@ fi
 mapfile -t soubory < <(cd _editor && find . -type f ! -path './soukrome/.htaccess' ! -path './soukrome/editor.html' | sed 's|^\./||' | sort)
 nahraj "${soubory[@]}"
 
-# Ruční spuštění (Run workflow) odemkne přihlášení tomu, kdo se moc krát spletl v hesle
-if [ "${GITHUB_EVENT_NAME:-}" = workflow_dispatch ]; then
-  echo '{}' > _editor/soukrome/pokusy.json
-  nahraj soukrome/pokusy.json
-  echo "Přihlášení do editoru je odemčené."
-fi
-
 # Podle čísla změny editor pozná, že je nová verze stránky na webu
 echo "$GITHUB_SHA" > _editor/soukrome/zmena.txt
 nahraj soukrome/zmena.txt
