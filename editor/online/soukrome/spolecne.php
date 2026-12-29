@@ -5,7 +5,8 @@ declare(strict_types=1);
 const SOUKROME = __DIR__;
 const PRIHLASENI_DNI = 30;
 const POKUSU = 8; // tolikrát se z jednoho místa dá splést heslo…
-const POKUSY_SEKUND = 15 * 60; // …za tuhle dobu
+const POKUSY_SEKUND = 15 * 60; // …za tuhle dobu…
+const ZAMEK_SEKUND = 30; // …a pak se po každém dalším špatném musí takhle dlouho počkat
 
 ini_set('display_errors', '0');
 ini_set('serialize_precision', '-1');
@@ -96,8 +97,9 @@ function overHeslo(string $heslo): bool
             return array_values(array_filter($casy, fn($cas) => $cas > time() - POKUSY_SEKUND));
         };
         $pokusy = array_filter(array_map($nedavne, json_decode((string) stream_get_contents($soubor), true) ?: []));
-        if (count($pokusy[$odkud] ?? []) >= POKUSU) {
-            throw chyba(429, 'Heslo bylo zadané špatně moc krát po sobě. Zkus to znovu za čtvrt hodiny.');
+        $moje = $pokusy[$odkud] ?? [];
+        if (count($moje) >= POKUSU && end($moje) > time() - ZAMEK_SEKUND) {
+            throw chyba(429, 'Heslo bylo zadané špatně moc krát po sobě. Počkej 30 sekund a zkus to znovu.');
         }
         $spravne = password_verify($heslo, nastaveni()['heslo']);
         if ($spravne) {

@@ -122,6 +122,23 @@ test("po osmi špatných heslech nepustí ani správné", async () => {
   assert.equal((await prihlas(HESLO)).status, 429);
 });
 
+test("zámek po 30 sekundách povolí jeden další pokus", async () => {
+  const uplynulo = async (sekund) => {
+    const pokusy = JSON.parse(await readFile(soukrome("pokusy.json"), "utf8"));
+    for (const casy of Object.values(pokusy)) for (const i in casy) casy[i] -= sekund;
+    await writeFile(soukrome("pokusy.json"), JSON.stringify(pokusy));
+  };
+  for (let i = 0; i < 8; i++) await prihlas("spatne");
+  await uplynulo(20);
+  assert.equal((await prihlas(HESLO)).status, 429);
+  await uplynulo(11);
+  assert.equal((await prihlas("spatne")).status, 403);
+  assert.equal((await prihlas(HESLO)).status, 429, "další špatné heslo zase zamkne");
+  await uplynulo(31);
+  assert.equal((await prihlas(HESLO)).status, 303);
+  assert.equal((await prihlas("spatne")).status, 403, "po přihlášení se počítá od začátku");
+});
+
 test("prošlé přihlášení a přihlášení se starým heslem neplatí", async () => {
   const [platiDo, podpis] = cookie.split("=")[1].split(".");
   assert.equal((await volej("GET", "obsah", { hlavicky: { Cookie: `editor_webu=${Number(platiDo) + 1}.${podpis}` } })).stav, 401);
