@@ -40,6 +40,12 @@ const nasloukej = (server) => new Promise((hotovo) => server.listen(0, "127.0.0.
 
 const prihlas = (heslo) => fetch(`${adresa}/editor/`, { method: "POST", redirect: "manual", body: new URLSearchParams({ heslo }) });
 
+const cookies = (odpoved) => odpoved.headers.getSetCookie().map((c) => c.split(";")[0]);
+const otevri = async (cookie) => {
+  const odpoved = await fetch(`${adresa}/editor/`, { headers: { Cookie: cookie } });
+  return { odpoved, editor: /editor\.js/.test(await odpoved.text()) };
+};
+
 async function volej(metoda, akce, { telo, hlavicky = {}, ...parametry } = {}) {
   const odpoved = await fetch(`${adresa}/editor/api/?${new URLSearchParams({ akce, ...parametry })}`, {
     method: metoda,
@@ -83,7 +89,7 @@ beforeEach(async () => {
   Object.assign(repo, { zmena: "a".repeat(40), soubory: { uvod: '{\n  "title": "Terapie"\n}\n', stranka: '{"vlastni":{},"skryte":[]}' }, odeslano: null, predbehnuto: false });
   await Promise.all(["rozdelane.json", "historie", "img", "pokusy.json", "zmena.txt"].map((s) => rm(soukrome(s), { recursive: true, force: true })));
   await writeFile(soukrome("nastaveni.php"), nastaveni);
-  cookie = (await prihlas(HESLO)).headers.get("set-cookie").split(";")[0];
+  cookie = cookies(await prihlas(HESLO))[0];
 });
 
 test("bez nastavení se nejde přihlásit a akce nefungují", async () => {
@@ -112,9 +118,19 @@ test("správné heslo pustí do editoru, špatné ne", async () => {
   assert.equal(spatne.headers.get("set-cookie"), null);
   const spravne = await prihlas(HESLO);
   assert.equal(spravne.status, 303);
-  assert.match(spravne.headers.get("set-cookie"), /path=\/editor\/; HttpOnly; SameSite=Lax/i);
-  const editor = await (await fetch(`${adresa}/editor/`, { headers: { Cookie: cookie } })).text();
-  assert.match(editor, /editor\.js/);
+  for (const c of spravne.headers.getSetCookie()) assert.match(c, /^editor_\w+=\d+\.\w{64}; path=\/editor\/; HttpOnly; SameSite=Lax$/i);
+  assert.ok((await otevri(cookies(spravne).join("; "))).editor);
+});
+
+test("při dalším otevření chce heslo znovu, rozdělaná práce běží dál", async () => {
+  const [prace, vstup] = cookies(await prihlas(HESLO));
+  const { odpoved } = await otevri(`${prace}; ${vstup}`);
+  assert.match(odpoved.headers.get("set-cookie"), /editor_vstup=(deleted)?;.*expires=Thu, 01.Jan.1970/i);
+  assert.equal((await otevri(prace)).editor, false);
+  assert.equal((await otevri(vstup)).editor, false);
+  assert.equal((await otevri(`${prace}; ${prace.replace("webu", "vstup")}`)).editor, false, "jedna cookie nejde vydávat za druhou");
+  cookie = prace;
+  assert.equal((await volej("GET", "obsah")).stav, 200);
 });
 
 test("po osmi špatných heslech nepustí ani správné", async () => {
@@ -235,10 +251,10 @@ test("pozná, že je nová verze nahraná na hostingu", async () => {
 
 test("srozumitelně řekne, proč nejde GitHub", async () => {
   await writeFile(soukrome("nastaveni.php"), nastaveni.replace("zkusebni-klic", "prosly"));
-  cookie = (await prihlas(HESLO)).headers.get("set-cookie").split(";")[0];
+  cookie = cookies(await prihlas(HESLO))[0];
   assert.match((await volejJson("GET", "obsah")).chyba, /Klíč ke GitHubu neplatí/);
   await writeFile(soukrome("nastaveni.php"), nastaveni.replace(`:${github}/`, ":1/"));
-  cookie = (await prihlas(HESLO)).headers.get("set-cookie").split(";")[0];
+  cookie = cookies(await prihlas(HESLO))[0];
   assert.match((await volejJson("GET", "obsah")).chyba, /ve Firewallu povolená adresa api\.github\.com/);
 });
 

@@ -31,7 +31,7 @@ Otevře se stránka, kterou jde upravovat přímo: klikneš na text a přepíše
 - Editor i Pages CMS jde střídat. Když se web mezitím změnil jinde, editor obojí spojí a před zveřejněním to ukáže ke kontrole. V jednu chvíli ať ale v editoru na internetu pracuje jen jeden člověk, rozdělaná stránka je společná.
 - Vzhled seznamu (třeba témat nebo položek menu) se mění u všech položek najednou.
 - **Historie** (nahoře vpravo): **Vrátit na začátek** vrátí stránku do podoby, která je na webu. Každé uložení se zapamatuje a dá se k němu vrátit, podobu si můžeš i pojmenovat. Když máš rozdělanou práci, editor ji před návratem sám schová do historie.
-- Editor v počítači vypneš zavřením černého okna, které se při spuštění otevřelo. Na internetu se odhlásíš ikonou úplně vpravo nahoře, jinak přihlášení vydrží 30 dní.
+- Editor v počítači vypneš zavřením černého okna, které se při spuštění otevřelo. Editor na internetu chce heslo při každém otevření i obnovení stránky. Odhlásíš se ikonou úplně vpravo nahoře.
 
 ## Pozvání Zuzany
 

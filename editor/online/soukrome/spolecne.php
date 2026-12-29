@@ -3,7 +3,8 @@
 declare(strict_types=1);
 
 const SOUKROME = __DIR__;
-const PRIHLASENI_DNI = 30;
+const PRACE_SEKUND = 12 * 3600; // jak dlouho jde v otevřeném editoru pracovat bez nového hesla
+const VSTUP_SEKUND = 60;
 const POKUSU = 8; // tolikrát se z jednoho místa dá splést heslo…
 const POKUSY_SEKUND = 15 * 60; // …za tuhle dobu…
 const ZAMEK_SEKUND = 30; // …a pak se po každém dalším špatném musí takhle dlouho počkat
@@ -56,32 +57,53 @@ function hlavicky(): void
 
 /* ---------- přihlášení ---------- */
 
-// Podpis závisí na hesle, takže změna hesla všechny odhlásí
-function podpis(string $platiDo): string
+// Přihlášení jsou dvě podepsané cookies: „webu“ platí pro práci v otevřeném editoru,
+// „vstup“ pustí jen k jednomu otevření stránky, takže příště se editor zase zeptá na heslo.
+// Podpis závisí na hesle, změna hesla proto všechny odhlásí.
+function podpis(string $druh, string $platiDo): string
 {
-    return hash_hmac('sha256', "prihlaseni|$platiDo", nastaveni()['heslo'] . nastaveni()['klic']);
+    return hash_hmac('sha256', "$druh|$platiDo", nastaveni()['heslo'] . nastaveni()['klic']);
+}
+
+function plati(string $druh): bool
+{
+    $cookie = $_COOKIE["editor_$druh"] ?? '';
+    $casti = is_string($cookie) ? explode('.', $cookie) : [];
+    return nastaveni() && count($casti) === 2 && ctype_digit($casti[0]) && (int) $casti[0] > time() && hash_equals(podpis($druh, $casti[0]), $casti[1]);
+}
+
+function nastavCookie(string $druh, int $sekund): void
+{
+    $platiDo = (string) (time() + $sekund);
+    $hodnota = $sekund > 0 ? $platiDo . '.' . podpis($druh, $platiDo) : '';
+    // Zavřením prohlížeče cookies zmizí
+    setcookie("editor_$druh", $hodnota, ['expires' => $sekund > 0 ? 0 : 1, 'path' => '/editor/', 'secure' => !naPocitaci(), 'httponly' => true, 'samesite' => 'Lax']);
 }
 
 function prihlasen(): bool
 {
-    $casti = explode('.', (string) ($_COOKIE['editor_webu'] ?? ''));
-    return nastaveni() && count($casti) === 2 && ctype_digit($casti[0]) && (int) $casti[0] > time() && hash_equals(podpis($casti[0]), $casti[1]);
-}
-
-function nastavCookie(string $hodnota, int $platiDo): void
-{
-    setcookie('editor_webu', $hodnota, ['expires' => $platiDo, 'path' => '/editor/', 'secure' => !naPocitaci(), 'httponly' => true, 'samesite' => 'Lax']);
+    return plati('webu');
 }
 
 function prihlas(): void
 {
-    $platiDo = time() + PRIHLASENI_DNI * 86400;
-    nastavCookie($platiDo . '.' . podpis((string) $platiDo), $platiDo);
+    nastavCookie('webu', PRACE_SEKUND);
+    nastavCookie('vstup', VSTUP_SEKUND);
 }
 
 function odhlas(): void
 {
-    nastavCookie('', 1);
+    nastavCookie('webu', 0);
+}
+
+// Pustí do editoru jednou po zadání hesla
+function vstup(): bool
+{
+    if (!prihlasen() || !plati('vstup')) {
+        return false;
+    }
+    nastavCookie('vstup', 0);
+    return true;
 }
 
 // Ověří heslo a hlídá, aby ho nikdo nemohl zkoušet pořád dokola
