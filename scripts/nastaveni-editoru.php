@@ -1,5 +1,6 @@
 <?php
 // Vypíše nastaveni.php pro editor na internetu z EDITOR_HESLO, EDITOR_KLIC a GITHUB_REPOSITORY.
+// Jsou to data, ne program: <?php exit ?> na začátku je jen pojistka, aby je hosting nikomu neukázal.
 // Heslo se ukládá jen jako otisk. Sůl vychází z klíče, aby byl otisk pokaždé stejný a další nahrání nikoho neodhlásilo.
 declare(strict_types=1);
 
@@ -9,4 +10,4 @@ if (!password_verify($heslo, $otisk)) {
     fwrite(STDERR, "Otisk hesla se nepovedlo vytvořit.\n");
     exit(1);
 }
-echo '<?php return ' . var_export(['heslo' => $otisk, 'klic' => $klic, 'repozitar' => getenv('GITHUB_REPOSITORY')], true) . ";\n";
+echo '<?php exit ?>' . json_encode(['heslo' => $otisk, 'klic' => $klic, 'repozitar' => getenv('GITHUB_REPOSITORY')]);

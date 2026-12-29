@@ -59,7 +59,7 @@ before(async () => {
   await mkdir(join(koren, "img"));
   const env = { ...process.env, EDITOR_HESLO: HESLO, EDITOR_KLIC: "zkusebni-klic", GITHUB_REPOSITORY: "nekdo/web" };
   github = await nasloukej(falesnyGithub);
-  nastaveni = execFileSync(PHP, ["scripts/nastaveni-editoru.php"], { env, encoding: "utf8" }).replace(");", `'github' => 'http://127.0.0.1:${github}/graphql');`);
+  nastaveni = execFileSync(PHP, ["scripts/nastaveni-editoru.php"], { env, encoding: "utf8" }).replace(/\}$/, `,"github":"http://127.0.0.1:${github}/graphql"}`);
   assert.ok(!nastaveni.includes(HESLO), "heslo nesmí být v nastavení čitelné");
 
   const volny = createServer();
@@ -126,7 +126,6 @@ test("prošlé přihlášení a přihlášení se starým heslem neplatí", asyn
   const [platiDo, podpis] = cookie.split("=")[1].split(".");
   assert.equal((await volej("GET", "obsah", { hlavicky: { Cookie: `editor_webu=${Number(platiDo) + 1}.${podpis}` } })).stav, 401);
   await writeFile(soukrome("nastaveni.php"), nastaveni.replace(/\$2y\$12\$.{53}/, (otisk) => otisk.slice(0, -1) + (otisk.endsWith("a") ? "b" : "a")));
-  await new Promise((r) => setTimeout(r, 50));
   assert.equal((await volej("GET", "obsah")).stav, 401);
 });
 
@@ -218,12 +217,10 @@ test("pozná, že je nová verze nahraná na hostingu", async () => {
 });
 
 test("srozumitelně řekne, proč nejde GitHub", async () => {
-  await writeFile(soukrome("nastaveni.php"), nastaveni.replace(/'klic' => '.*?'/, "'klic' => 'prosly'"));
-  await new Promise((r) => setTimeout(r, 50));
+  await writeFile(soukrome("nastaveni.php"), nastaveni.replace("zkusebni-klic", "prosly"));
   cookie = (await prihlas(HESLO)).headers.get("set-cookie").split(";")[0];
   assert.match((await volejJson("GET", "obsah")).chyba, /Klíč ke GitHubu neplatí/);
   await writeFile(soukrome("nastaveni.php"), nastaveni.replace(`:${github}/`, ":1/"));
-  await new Promise((r) => setTimeout(r, 50));
   cookie = (await prihlas(HESLO)).headers.get("set-cookie").split(";")[0];
   assert.match((await volejJson("GET", "obsah")).chyba, /ve Firewallu povolená adresa api\.github\.com/);
 });

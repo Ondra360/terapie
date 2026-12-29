@@ -19,12 +19,13 @@ function chyba(int $stav, string $text): Chyba
     return new Chyba($text, $stav);
 }
 
-// nastaveni.php vyrábí scripts/nahrat-editor.sh z tajných hodnot na GitHubu: heslo (otisk), klic, repozitar
+// nastaveni.php vyrábí scripts/nahrat-editor.sh z tajných hodnot na GitHubu: heslo (otisk), klic, repozitar.
+// Čte se jako data, protože PHP soubory si hosting chvíli pamatuje a staré heslo by ještě platilo.
 function nastaveni(): ?array
 {
     static $nastaveni = null;
     $soubor = SOUKROME . '/nastaveni.php';
-    return $nastaveni ??= is_file($soubor) ? require $soubor : null;
+    return $nastaveni ??= is_file($soubor) ? json_decode(substr(file_get_contents($soubor), strlen('<?php exit ?>')), true) : null;
 }
 
 function naPocitaci(): bool
