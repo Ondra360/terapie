@@ -3,7 +3,6 @@
     "uvod",
     "terapie",
     "teens",
-    "cast-1",
     "deti",
     "rodice",
     "workshopy",
@@ -12,24 +11,5 @@
     "kontakt"
   ],
   "skryte": [],
-  "vlastni": {
-    "cast-1": {
-      "druh": "karty",
-      "title": "Caste otaykz",
-      "text": "Klikni sem a napiš text.",
-      "cards": [
-        {
-          "title": "cAukuy",
-          "text": "Text karty."
-        },
-        {
-          "title": "Karta 2",
-          "text": "Text karty."
-        }
-      ],
-      "dole": {
-        "bloky": "[{\"druh\":\"rozbal\",\"title\":\"Klikni a rozbal\",\"bloky\":[{\"druh\":\"text\",\"text\":\"Text, který se ukážasasae po rozbalení.\"}]},{\"druh\":\"ramecek\",\"styl\":\"plny\",\"bloky\":[{\"druh\":\"nadpis\",\"text\":\"Chceš si popovídat?\"},{\"druh\":\"text\",\"text\":\"Napiš mi a domluvíme se.\"},{\"druh\":\"tlacitko\",\"styl\":\"plne\",\"label\":\"Napsat mi\",\"url\":\"#kontakt\"}],\"zarovnani\":\"center\"}]"
-      }
-    }
-  }
+  "vlastni": {}
 }
