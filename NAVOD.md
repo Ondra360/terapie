@@ -81,4 +81,4 @@ Web pak běží na <http://localhost:8080> a při změně souborů se sám obnov
 
 4. V [Actions → Web](https://github.com/Ondra360/terapie/actions/workflows/web.yml) klikni na **Run workflow**. Asi za minutu se jde přihlásit.
 
-Nové heslo nebo klíč nastavíš stejně, kroky 3 a 4. Změna hesla všechny odhlásí. Klíč platí rok, GitHub před koncem pošle e-mail.
+Nové heslo nebo klíč nastavíš stejně, kroky 3 a 4. Změna hesla všechny odhlásí. Po osmi špatných heslech se přihlášení na čtvrt hodiny zamkne, krok 4 ho odemkne hned. Klíč platí rok, GitHub před koncem pošle e-mail.
