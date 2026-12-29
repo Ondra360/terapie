@@ -1,0 +1,20 @@
+<section class="offer prose-section parents-section"{{ "rodice" | oblast | safe }} id="rodice">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">{{ "rodice.eyebrow" | text(blok=true) | safe }}</div>
+      <h2 class="serif">{{ "rodice.title" | text(blok=true) | safe }}</h2>
+      {{ "stranka.mista.rodice-nahore.bloky" | kostky | safe }}
+    </div>
+    <div class="services">
+      <article class="service">
+        {{ "rodice.text" | odstavce("karta") | safe }}
+        {% for point in rodice.points %}
+        {% set bod = "rodice.points." ~ loop.index0 %}
+        <p class="has-accent-marker"{{ bod | polozka | safe }}><span class="text-accent" aria-hidden="true">✧</span> {{ bod | radek | safe }}</p>
+        {% endfor %}
+        {% if rodice.note or editor %}<p class="has-accent-marker">{{ "rodice.note" | radek(blok=true, napoveda="Poznámka na konci") | safe }}</p>{% endif %}
+        {{ "stranka.mista.rodice.bloky" | kostky | safe }}
+      </article>
+    </div>
+  </div>
+</section>

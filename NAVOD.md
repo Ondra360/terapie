@@ -17,6 +17,20 @@ Změna je na <https://zuzanaterapie.cz> do pár minut. Nic dalšího není potř
 - Hvězdičky ✧ u témat a bodů a čísla workshopů se doplňují samy.
 - Fotky před nahráním zmenši, ideálně do 500 kB, ať se web načítá rychle.
 
+## Vizuální editor
+
+Dvojklikem na `spustit-editor.cmd` se v prohlížeči otevře stránka, kterou jde upravovat přímo: klikneš na text a přepíšeš ho, přetáhneš položku jinam, změníš barvu nebo velikost, přidáš část stránky nebo položku menu.
+
+- **Přidat něco nového:** najeď myší na místo, kam to má přijít, a klikni na oranžové **+ Přidat**. Na výběr je text, nadpis, štítky, odkaz, tlačítko, fotka, rámeček, rozbalovací část, sloupce, údaje, citát, čára, mezera a hotové sestavy (třeba tři boxy vedle sebe nebo ceník). Totéž nabízí tlačítko v pravém panelu.
+- Rámečky, sloupce a rozbalovací části jde plnit dalšími věcmi. U workshopu jde přidávat na zavřenou kartu (třeba štítky) i do rozbaleného obsahu.
+- **Odkaz v textu:** označ slovo a klikni v černé liště na řetízek.
+- **Uložit** ukládá jen do tohoto počítače (složka `editor/koncept`), na webu se nic nezmění.
+- **Zveřejnit** pošle uložené úpravy na web. Nejdřív ukáže, co se změní, a teprve po potvrzení je odešle. Na webu jsou většinou do minuty a editor sám oznámí, až tam budou.
+- Editor funguje jen na počítači, kde je tahle složka a přihlášení ke GitHubu. Odjinud se web upravuje v Pages CMS. Oba způsoby jde střídat: editor si při spuštění i před zveřejněním stáhne, co je na webu nové.
+- Vzhled seznamu (třeba témat nebo položek menu) se mění u všech položek najednou.
+- **Historie** (nahoře vpravo): **Vrátit na začátek** vrátí stránku do podoby, která je na webu. Každé uložení se zapamatuje a dá se k němu vrátit, podobu si můžeš i pojmenovat. Když máš rozdělanou práci, editor ji před návratem sám schová do historie.
+- Editor vypneš zavřením černého okna, které se při spuštění otevřelo.
+
 ## Pozvání Zuzany
 
 Zuzana nepotřebuje účet na GitHubu. V Pages CMS otevři repozitář, klikni na **Collaborators** → **Invite collaborator** a zadej její e-mail. Přijde jí odkaz a přihlásí se stejnou adresou.
@@ -42,7 +56,7 @@ Otevři na GitHubu **Actions** a klikni na poslední běh. Červený křížek n
 
 ## Pro úpravy vzhledu
 
-- Texty jsou v `src/_data/*.json`, šablona stránky v `src/index.njk`, vzhled v `src/css/style.css`, fotky v `src/img`.
+- Texty jsou v `src/_data/*.json`, šablona stránky v `src/index.njk`, její části v `src/_includes/casti`, vzhled v `src/css/style.css`, fotky v `src/img`.
 - Formuláře v administraci popisuje `.pages.yml`. Když do textů přibude nové pole, musí přibýt i tam, jinak ho Pages CMS při uložení smaže.
 
 ```

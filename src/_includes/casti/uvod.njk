@@ -1,0 +1,12 @@
+<section class="intro wrap"{{ "uvod" | oblast | safe }} id="uvod">
+  <div class="intro-grid">
+    <div class="intro-visual">
+      <img class="profile-photo"{{ "uvod.photo" | fotka | safe }} loading="lazy" />
+    </div>
+    <div class="intro-copy">
+      <p class="lead">{{ "uvod.lead" | radek(blok=true) | safe }}</p>
+      {{ "stranka.mista.uvod.bloky" | kostky | safe }}
+    </div>
+  </div>
+  {{ "stranka.mista.uvod-dole.bloky" | kostky | safe }}
+</section>

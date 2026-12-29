@@ -54,6 +54,8 @@ content:
           - { name: title, label: Nadpis, type: string }
           - { name: text, label: Text, type: text }
           - { name: link, label: Odkaz, component: link }
+          # Co do karty přidal vizuální editor. Bez tohohle řádku by to uložení formuláře smazalo.
+          - { name: bloky, type: text, hidden: true }
 
   - name: teens
     label: Teens a mladí dospělí
@@ -114,6 +116,9 @@ content:
               - { name: title, label: Nadpis, type: string }
               - { name: text, label: "Text (odrážka = řádek začínající „- “)", type: text }
               - { name: tiles, label: Ukázat odrážky jako dlaždice, type: boolean }
+          # Co do workshopu přidal vizuální editor: na zavřenou kartu (uvod) a do rozbaleného obsahu.
+          - { name: uvod, type: object, hidden: true, fields: [{ name: bloky, type: text, hidden: true }] }
+          - { name: bloky, type: text, hidden: true }
 
   - name: cena
     label: Cena a místo

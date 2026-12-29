@@ -1,0 +1,23 @@
+<section class="contact"{{ "kontakt" | oblast | safe }} id="kontakt">
+  <div class="wrap contact-inner">
+    <div class="eyebrow">{{ "kontakt.eyebrow" | text(blok=true) | safe }}</div>
+    <h2 class="serif">{{ "kontakt.title" | text(blok=true) | safe }}</h2>
+    {{ "stranka.mista.kontakt-nahore.bloky" | kostky | safe }}
+    <div class="contact-whatsapp">
+      <p>{{ "kontakt.text" | radek(blok=true) | safe }}</p>
+      <a
+        class="btn btn-whatsapp"
+        href="https://wa.me/{{ kontakt.phone | tel | replace("+", "") }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Napsat mi na WhatsApp"
+        >{{ "kontakt.whatsappLabel" | text | safe }}</a
+      >
+    </div>
+    <div class="contact-row">
+      <a class="btn" href="mailto:{{ kontakt.email }}">{{ "kontakt.email" | text(napoveda="E-mail") | safe }}</a
+      ><a class="btn btn-quiet" href="tel:{{ kontakt.phone | tel }}">{{ "kontakt.phone" | text(napoveda="Telefon") | safe }}</a>
+    </div>
+    {{ "stranka.mista.kontakt.bloky" | kostky | safe }}
+  </div>
+</section>

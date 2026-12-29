@@ -1,0 +1,13 @@
+<section class="intro wrap"{{ "o-mne" | oblast | safe }} id="o-mne">
+  <div class="intro-grid about-grid">
+    <div class="intro-visual room-visual">
+      <img class="profile-photo"{{ "omne.photo" | fotka | safe }} loading="lazy" />
+    </div>
+    <div class="intro-copy">
+      <div class="eyebrow">{{ "omne.eyebrow" | text(blok=true) | safe }}</div>
+      {{ "omne.text" | odstavce | safe }}
+      {{ "stranka.mista.o-mne.bloky" | kostky | safe }}
+    </div>
+  </div>
+  {{ "stranka.mista.o-mne-dole.bloky" | kostky | safe }}
+</section>

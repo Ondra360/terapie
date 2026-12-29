@@ -1,0 +1,17 @@
+<section class="approach"{{ "teens" | oblast | safe }} id="teens">
+  <div class="wrap approach-grid">
+    <div class="approach-copy">
+      <div class="eyebrow">{{ "teens.eyebrow" | text(blok=true) | safe }}</div>
+      <h2 class="serif">{{ "teens.title" | text(blok=true) | safe }}</h2>
+      {% for topic in teens.topics %}
+      {% set tema = "teens.topics." ~ loop.index0 %}
+      <p{{ tema | polozka | safe }}><span class="colorfortext" aria-hidden="true">✧</span> {{ tema | radek | safe }}</p>
+      {% endfor %}
+      {{ "stranka.mista.teens.bloky" | kostky | safe }}
+    </div>
+    <figure class="approach-art approach-photo">
+      <img{{ "teens.photo" | fotka | safe }} loading="lazy" />
+    </figure>
+  </div>
+  {{ "stranka.mista.teens-dole.bloky" | kostky(obal="wrap") | safe }}
+</section>

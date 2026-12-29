@@ -1,0 +1,16 @@
+<section class="offer prose-section children-section"{{ "deti" | oblast | safe }} id="deti">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">{{ "deti.eyebrow" | text(blok=true) | safe }}</div>
+      <h2 class="serif">{{ "deti.title" | text(blok=true) | safe }}</h2>
+      {{ "deti.intro" | odstavce | safe }}
+      {{ "stranka.mista.deti-nahore.bloky" | kostky | safe }}
+    </div>
+    <div class="services">
+      <article class="service">
+        {{ "deti.text" | odstavce("karta") | safe }}
+        {{ "stranka.mista.deti.bloky" | kostky | safe }}
+      </article>
+    </div>
+  </div>
+</section>
