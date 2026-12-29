@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Sestavit web
         run: npm run build
+      - name: Vyzkoušet editor
+        run: npm test
       - name: Nahrát na Blueboard
         if: github.ref == 'refs/heads/main'
         run: bash scripts/nahrat.sh
@@ -35,3 +37,15 @@ jobs:
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_DIR: ${{ vars.FTP_DIR }}
+      - name: Nahrát editor
+        if: github.ref == 'refs/heads/main'
+        # Stránka už na webu je, takže chyba v editoru neznamená, že se web nenahrál
+        continue-on-error: true
+        run: bash scripts/nahrat-editor.sh
+        env:
+          FTP_HOST: scimitar.blueboard.cz
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          EDITOR_HESLO: ${{ secrets.EDITOR_HESLO }}
+          EDITOR_KLIC: ${{ secrets.EDITOR_KLIC }}

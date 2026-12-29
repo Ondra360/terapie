@@ -1,5 +1,5 @@
 // Nabídka kostek, které jde vložit na stránku. Jak vypadají na webu, popisuje lib/kostky.js.
-import { rozdelKostku } from "/lib/texty.js";
+import { rozdelKostku } from "./lib/texty.js";
 
 const text = (t = "Klikni sem a napiš text.") => ({ druh: "text", text: t });
 const nadpis = (t = "Nový nadpis") => ({ druh: "nadpis", text: t });

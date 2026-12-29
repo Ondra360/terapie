@@ -236,6 +236,7 @@ small:empty {
   color: var(--chyba);
 }
 input[type="text"],
+input[type="password"],
 select,
 textarea {
   width: 100%;
@@ -603,6 +604,43 @@ a.tlacitko.hlavni {
 }
 .mrizka button:hover {
   background: var(--mekka);
+}
+/* ---------- přihlášení ---------- */
+.prihlaseni {
+  display: block;
+}
+.prihlaseni main {
+  max-width: 320px;
+  margin: 0 auto;
+  padding: 22vh 20px 40px;
+}
+.prihlaseni h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+.prihlaseni main > p {
+  margin: 4px 0 28px;
+  color: var(--tlumeny);
+}
+.prihlaseni form {
+  display: grid;
+  gap: 8px;
+}
+.prihlaseni label {
+  font-weight: 500;
+}
+.prihlaseni input {
+  min-height: 44px;
+  background: var(--panel);
+  font-size: 16px;
+}
+.prihlaseni form p {
+  margin: 0;
+}
+.prihlaseni button {
+  min-height: 44px;
+  margin-top: 8px;
 }
 @media (max-width: 1180px) {
   .stav {

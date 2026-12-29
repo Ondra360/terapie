@@ -1,6 +1,6 @@
 // Pravý panel: vybraný prvek, menu, části stránky a vzhled celého webu.
-import { STYLY } from "/lib/kostky.js";
-import { PISMA } from "/lib/texty.js";
+import { STYLY } from "./lib/kostky.js";
+import { PISMA } from "./lib/texty.js";
 import { kostkaOkolo } from "./kostky.js";
 import { NAZVY_POLI, CASTI, DRUHY, rozdel, seznam } from "./obsah.js";
 import { h, ikona, kontrast, pole, posuvnik, razeni, skupina, tlacitkoIkona, uchyt, volba, vyberBarvy, vyberCile } from "./prvky.js";

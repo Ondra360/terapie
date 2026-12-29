@@ -3,29 +3,16 @@
 # Spouští ho .github/workflows/web.yml. Na hostingu nic nemaže, jen přidává a přepisuje.
 set -euo pipefail
 
+source "$(dirname "$0")/hosting.sh"
+
 SITE_DIR="${SITE_DIR:-_site}"
-SITE_URL="${SITE_URL:-https://zuzanaterapie.cz/}"
 # Ověřovací značka Googlu je jen na webu Zuzany, takže podle ní poznáme správnou složku.
 MARKER="PEEOXeGKYbY37OjHPNCqjHDCpE5CWO5d1mhMji3oJVI"
-
-if [ -z "${FTP_USERNAME:-}" ] || [ -z "${FTP_PASSWORD:-}" ] || [ -z "${FTP_DIR:-}" ]; then
-  echo "::warning::Web se sestavil, ale NENAHRÁL na hosting. V nastavení repozitáře chybí FTP_USERNAME, FTP_PASSWORD nebo FTP_DIR (postup je v NAVOD.md)."
-  exit 0
-fi
 
 if ! grep -q "$MARKER" "$SITE_DIR/index.html"; then
   echo "::error::V sestaveném webu chybí ověřovací značka Googlu, nic se nenahrálo."
   exit 1
 fi
-
-dir="${FTP_DIR#/}"
-dir="${dir%/}"
-base="ftp://${FTP_HOST}/${dir:+$dir/}"
-
-hosting() {
-  curl --silent --show-error --fail --ssl-reqd --connect-timeout 30 --retry 3 \
-    --user "$FTP_USERNAME:$FTP_PASSWORD" "$@" </dev/null
-}
 
 # Pojistka: ve složce na hostingu už musí být web Zuzany, jinak nic nepřepisuj.
 if ! current="$(hosting "${base}index.html")"; then
