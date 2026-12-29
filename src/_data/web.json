@@ -1,0 +1,37 @@
+{
+  "title": "Zuzana Krásová — Terapie a workshopy",
+  "description": "Terapeutická setkání s dětmi, dospívajícími a mladými dospělými, podpora rodičů a workshopy Zuzany Krásové na Dobříši.",
+  "brand": "Zuzana Krásová",
+  "brandSub": "terapie · workshopy",
+  "menu": [
+    {
+      "label": "Teens a mladí dospělí",
+      "url": "#teens"
+    },
+    {
+      "label": "Děti",
+      "url": "#deti"
+    },
+    {
+      "label": "Rodiče",
+      "url": "#rodice"
+    },
+    {
+      "label": "Workshopy",
+      "url": "#workshopy"
+    },
+    {
+      "label": "Cena a místo",
+      "url": "#cena"
+    },
+    {
+      "label": "O mně",
+      "url": "#o-mne"
+    },
+    {
+      "label": "Kontakt",
+      "url": "#kontakt"
+    }
+  ],
+  "footer": "© Zuzana Krásová · Dobříš"
+}

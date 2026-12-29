@@ -1,0 +1,37 @@
+name: Web
+
+# Po každém uložení v Pages CMS (= změna ve větvi main) sestaví web a nahraje ho na hosting.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: web-${{ github.ref }}
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - name: Sestavit web
+        run: npm run build
+      - name: Nahrát na Blueboard
+        if: github.ref == 'refs/heads/main'
+        run: bash scripts/nahrat.sh
+        env:
+          # Server, na kterém web běží. Na toto jméno platí jeho certifikát, na ftp.zuzanaterapie.cz ne.
+          FTP_HOST: scimitar.blueboard.cz
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR }}

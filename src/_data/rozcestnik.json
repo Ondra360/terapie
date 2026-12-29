@@ -1,0 +1,33 @@
+{
+  "title": "Ať se vydáš kamkoli...",
+  "text": "...spočiň v rytmu řeky svého života.",
+  "cards": [
+    {
+      "icon": "✳",
+      "title": "Děti, teens a mladí dospělí",
+      "text": "Terapie slovem, hrou, tvořením, pohybem - a vztahem.",
+      "link": {
+        "label": "Jak to probíhá",
+        "url": "#teens"
+      }
+    },
+    {
+      "icon": "⌂",
+      "title": "Rodiče",
+      "text": "Rodiče, ideálně oba, jsou součástí procesu.",
+      "link": {
+        "label": "Podpora pro rodiče",
+        "url": "#rodice"
+      }
+    },
+    {
+      "icon": "✧",
+      "title": "Lektorování",
+      "text": "Workshopy a besedy pro skupiny dospívajících nebo dospělých.",
+      "link": {
+        "label": "Příklady workshopů",
+        "url": "#workshopy"
+      }
+    }
+  ]
+}

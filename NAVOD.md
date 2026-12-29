@@ -1,0 +1,53 @@
+# Web Zuzany Krásové – návod
+
+## Jak upravit text
+
+1. Otevři <https://app.pagescms.org> a přihlas se.
+2. Vyber repozitář **terapie**.
+3. Vlevo klikni na část webu, třeba *Workshopy* nebo *Kontakt*.
+4. Přepiš text a klikni na **Save**.
+
+Změna je na <https://zuzanaterapie.cz> do pár minut. Nic dalšího není potřeba.
+
+### Jak psát
+
+- Prázdný řádek = nový odstavec.
+- `**slovo**` = **tučně**.
+- Řádek začínající `- ` = odrážka (ve workshopech).
+- Hvězdičky ✧ u témat a bodů a čísla workshopů se doplňují samy.
+- Fotky před nahráním zmenši, ideálně do 500 kB, ať se web načítá rychle.
+
+## Pozvání Zuzany
+
+Zuzana nepotřebuje účet na GitHubu. V Pages CMS otevři repozitář, klikni na **Collaborators** → **Invite collaborator** a zadej její e-mail. Přijde jí odkaz a přihlásí se stejnou adresou.
+
+## Zapnutí automatického nahrávání (jednou)
+
+Dokud tohle není nastavené, změny se uloží, ale na web se nedostanou.
+
+1. V administraci Blueboardu najdi přihlašovací údaje k FTP.
+2. Na GitHubu otevři repozitář `terapie` → **Settings** → **Secrets and variables** → **Actions**.
+3. Na záložce **Secrets** přidej přes **New repository secret**:
+   - `FTP_USERNAME`: přihlašovací jméno k FTP
+   - `FTP_PASSWORD`: heslo k FTP
+4. Na záložce **Variables** přidej přes **New repository variable**:
+   - `FTP_DIR`: složka na hostingu, ve které leží `index.html` webu. Když je hned v té, která se po přihlášení otevře, napiš jen `/`.
+5. Otevři **Actions** → **Web** → **Run workflow**. Zelená fajfka bez žlutého upozornění znamená, že je nová verze na webu.
+
+Nahrávání nic nemaže. Když ve složce není web Zuzany, nic nepřepíše a skončí chybou.
+
+## Když se změna na webu neobjeví
+
+Otevři na GitHubu **Actions** a klikni na poslední běh. Červený křížek nebo žluté upozornění řekne, co chybí.
+
+## Pro úpravy vzhledu
+
+- Texty jsou v `src/_data/*.json`, šablona stránky v `src/index.njk`, vzhled v `src/css/style.css`, fotky v `src/img`.
+- Formuláře v administraci popisuje `.pages.yml`. Když do textů přibude nové pole, musí přibýt i tam, jinak ho Pages CMS při uložení smaže.
+
+```
+npm install
+npm start
+```
+
+Web pak běží na <http://localhost:8080> a při změně souborů se sám obnoví.

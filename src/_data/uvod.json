@@ -1,0 +1,19 @@
+{
+  "eyebrow": "Dipl.-Psych.Univ. Zuzana Krásová",
+  "title": "Terapie",
+  "titleItalic": "s dětmi, dospívajícími a mladými dospělými",
+  "text": "Cesta dlouhá tisíc mil začíná pod tvýma nohama.",
+  "button1": {
+    "label": "Terapie",
+    "url": "#teens"
+  },
+  "button2": {
+    "label": "Workshopy",
+    "url": "#workshopy"
+  },
+  "photo": {
+    "src": "/img/zuzana-krasova.jpeg",
+    "alt": "Zuzana Krásová"
+  },
+  "lead": "Terapeutická sezení jsou především autentická lidská setkání. Společně v nich tvoříme prostor, kde dítě nebo dospívající může skrze dialog nebo skrze tvořivé aktivity vyjádřit přesně to, co v něm zrovna žije, objevovat svou vlastní sílu a vynést na světlo ty části sebe sama, které byly uzamčeny. Ať se moji klienti nacházejí kdekoli, vydávám se za nimi právě tam. Cílem není dokonalý člověk, ale mladá osobnost s pevnou vnitřní oporou, která je plně přítomná ve svém prožívání a v pravdivém kontaktu se sebou i světem."
+}

@@ -1,0 +1,167 @@
+# Nastavení administrace Pages CMS (https://pagescms.org).
+# Každá položka v "content" je jedna část webu, kterou jde upravovat ve formuláři.
+# V delších textech funguje: **tučně**, odrážka = řádek začínající "- ", prázdný řádek = nový odstavec.
+
+media:
+  input: src/img
+  output: /img
+  categories: [image]
+  rename: safe
+
+components:
+  photo:
+    type: object
+    label: Fotka
+    fields:
+      - { name: src, label: Fotka, type: image }
+      - { name: alt, label: Popis fotky (pro nevidomé a vyhledávače), type: string }
+  link:
+    type: object
+    label: Odkaz
+    fields:
+      - { name: label, label: Text, type: string }
+      - { name: url, label: "Kam vede (např. #workshopy)", type: string }
+
+content:
+  - name: uvod
+    label: Úvod
+    type: file
+    path: src/_data/uvod.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis nahoře, type: string }
+      - { name: title, label: Velký nadpis, type: string }
+      - { name: titleItalic, label: Velký nadpis – druhý řádek kurzívou, type: string }
+      - { name: text, label: Věta pod nadpisem, type: string }
+      - { name: button1, label: První tlačítko, component: link }
+      - { name: button2, label: Druhé tlačítko, component: link }
+      - { name: photo, label: Fotka pod úvodem, component: photo }
+      - { name: lead, label: Text vedle fotky, type: text }
+
+  - name: rozcestnik
+    label: Ať se vydáš kamkoli
+    type: file
+    path: src/_data/rozcestnik.json
+    fields:
+      - { name: title, label: Nadpis, type: string }
+      - { name: text, label: Věta pod nadpisem, type: string }
+      - name: cards
+        label: Karty
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: icon, label: Ikonka (jeden znak), type: string }
+          - { name: title, label: Nadpis, type: string }
+          - { name: text, label: Text, type: text }
+          - { name: link, label: Odkaz, component: link }
+
+  - name: teens
+    label: Teens a mladí dospělí
+    type: file
+    path: src/_data/teens.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: title, label: Nadpis, type: string }
+      - { name: topics, label: Témata (hvězdička se přidá sama), type: text, list: true }
+      - { name: photo, label: Obrázek, component: photo }
+
+  - name: deti
+    label: Děti
+    type: file
+    path: src/_data/deti.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: title, label: Nadpis, type: string }
+      - { name: intro, label: Úvodní text, type: text }
+      - { name: text, label: Text pod čarou, type: text }
+
+  - name: rodice
+    label: Rodiče
+    type: file
+    path: src/_data/rodice.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: title, label: Nadpis, type: string }
+      - { name: text, label: Úvodní text, type: text }
+      - { name: points, label: Body (hvězdička se přidá sama), type: text, list: true }
+      - { name: note, label: Poznámka na konci, type: text }
+
+  - name: workshopy
+    label: Workshopy
+    type: file
+    path: src/_data/workshopy.json
+    fields:
+      - { name: title, label: Nadpis, type: string }
+      - { name: text, label: Text pod nadpisem, type: text }
+      - name: workshops
+        label: Workshopy
+        description: Pořadí změníš přetažením, čísla 01, 02… se doplní sama.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{index}. {title}" }
+        fields:
+          - { name: title, label: Název na kartě, type: string, required: true }
+          - { name: teaser, label: Krátký popis na kartě, type: text }
+          - { name: detailTitle, label: Název po rozkliknutí (prázdné = stejný jako na kartě), type: string }
+          - { name: lead, label: Zvýrazněný úvod, type: text }
+          - { name: text, label: Text, type: text }
+          - name: sections
+            label: Části
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{title}" }
+            fields:
+              - { name: title, label: Nadpis, type: string }
+              - { name: text, label: "Text (odrážka = řádek začínající „- “)", type: text }
+              - { name: tiles, label: Ukázat odrážky jako dlaždice, type: boolean }
+
+  - name: cena
+    label: Cena a místo
+    type: file
+    path: src/_data/cena.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: title, label: Nadpis, type: string }
+      - { name: therapy, label: "Terapie: délka, cena, místo", type: text }
+      - { name: workshopsTitle, label: Nadpis druhé karty, type: string }
+      - { name: workshops, label: "Workshopy: cena, jazyk, místo", type: text }
+
+  - name: omne
+    label: O mně
+    type: file
+    path: src/_data/omne.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: text, label: Text, type: text }
+      - { name: photo, label: Fotka, component: photo }
+
+  - name: kontakt
+    label: Kontakt
+    type: file
+    path: src/_data/kontakt.json
+    fields:
+      - { name: eyebrow, label: Malý nadpis, type: string }
+      - { name: title, label: "Nadpis (např. jestli přijímáš klienty)", type: string }
+      - { name: text, label: Text nad tlačítkem, type: text }
+      - { name: whatsappLabel, label: Text tlačítka WhatsApp, type: string }
+      - { name: email, label: E-mail, type: string }
+      - { name: phone, label: Telefon (použije se i pro WhatsApp), type: string }
+
+  - name: web
+    label: "Celý web: menu, patička, Google"
+    type: file
+    path: src/_data/web.json
+    fields:
+      - { name: title, label: Název v záložce prohlížeče a v Googlu, type: string }
+      - { name: description, label: Popis pro vyhledávače, type: text }
+      - { name: brand, label: Jméno vlevo nahoře, type: string }
+      - { name: brandSub, label: Malý text pod jménem, type: string }
+      - name: menu
+        label: Menu (poslední položka je zvýrazněná)
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{label}" }
+        fields:
+          - { name: label, label: Název, type: string }
+          - { name: url, label: Kam vede, type: string }
+      - { name: footer, label: Text v patičce, type: string }
