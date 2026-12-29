@@ -1,0 +1,18 @@
+{
+  "eyebrow": "Teenageři a mladí dospělí do 25 let",
+  "title": "Jaké téma je to tvé?",
+  "topics": [
+    "Identita: Hledáš sám/sama sebe a svou roli ve světě. Chceš si líp rozumět. Stojíš o větší autenticitu.",
+    "Emoce a myšlenky: Zahlcující strach, vztek, smutek, stud nebo naopak prázdnota, otupělost. Nepříjemné myšlenky. Zmatek.",
+    "Tělo: Tvoje tělo nebo tvoje zdraví ti dává zabrat. Nebo dáváš zabrat ty tvému tělu.",
+    "Vztahy: Nefunguje ti to s lidmi okolo, s vašima, ve škole, v práci. Nebo v partnerském vztahu.",
+    "Budoucnost v mlze: Ztrácíš směr. Znejišťuje tě, co bude.",
+    "Jinakost: Nevíš si rady se svou neurodivergencí nebo jakoukoli jinou odlišností.",
+    "Slepá ulička: Dostal/a ses někam, kde nechceš být, a potřebuješ najít cestu ven.",
+    "\"Launch\": Nedaří se ti „vyletět z hnízda“."
+  ],
+  "photo": {
+    "src": "/img/kresba-tvare.jpeg",
+    "alt": "Barevná kresba různých lidských tváří"
+  }
+}
