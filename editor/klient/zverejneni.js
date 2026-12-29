@@ -69,7 +69,7 @@ export function vytvorZverejneni(app, dialog, volej) {
     let vysledek = { stav: "ceka" };
     while (vysledek.stav === "ceka" && Date.now() < konec) {
       await cekej(10_000);
-      vysledek = await volej("GET", "nahrano", { zmena }).catch(() => ({ stav: "nevim" }));
+      vysledek = await volej("GET", "nahrano", { zmena }).catch(() => ({ stav: "ceka" }));
     }
     if (vysledek.stav === "hotovo") {
       if (!dialog.open) return app.oznam("Hotovo, úpravy jsou na webu.");
