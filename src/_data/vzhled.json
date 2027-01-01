@@ -10,6 +10,12 @@
     },
     "uvod.text": {
       "velikost": 90
+    },
+    "uvod.titleItalic": {
+      "velikost": 90
+    },
+    "uvod.title": {
+      "velikost": 90
     }
   },
   "pozadi": {},
