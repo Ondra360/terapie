@@ -16,6 +16,9 @@
     },
     "uvod.title": {
       "velikost": 90
+    },
+    "uvod.lead": {
+      "velikost": 80
     }
   },
   "pozadi": {},
