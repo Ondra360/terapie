@@ -1,6 +1,14 @@
 {
   "barvy": {},
-  "texty": {},
+  "texty": {
+    "kontakt.title": {
+      "velikost": 50,
+      "barva": "#313b39"
+    },
+    "kontakt.text": {
+      "velikost": 70
+    }
+  },
   "pozadi": {},
   "fotky": {}
 }
