@@ -11,5 +11,10 @@
     "kontakt"
   ],
   "skryte": [],
-  "vlastni": {}
+  "vlastni": {},
+  "mista": {
+    "o-mne-dole": {
+      "bloky": "[{\"druh\":\"cara\",\"barva\":\"#000000\"}]"
+    }
+  }
 }
