@@ -14,7 +14,7 @@
   "vlastni": {},
   "mista": {
     "o-mne-dole": {
-      "bloky": "[{\"druh\":\"cara\",\"barva\":\"#000000\"},{\"druh\":\"text\",\"text\":\"Text na tomto webu byl vytvořen Zuzanou, nikoli umělou inteligencí.\",\"zarovnani\":\"center\"}]"
+      "bloky": "[{\"druh\":\"cara\",\"barva\":\"#d66f89\"},{\"druh\":\"text\",\"text\":\"Text na tomto webu byl vytvořen Zuzanou, nikoli umělou inteligencí.\",\"zarovnani\":\"center\"}]"
     },
     "kontakt-nahore": {
       "bloky": "[{\"druh\":\"text\",\"text\":\"**Momentálně mám bohužel plno a nezačínám žádné nové dlouhodobé spolupráce.**\",\"vzhled\":{\"text\":{\"barva\":\"#b85370\"}}},{\"druh\":\"mezera\",\"vyska\":40},{\"druh\":\"text\",\"text\":\"Kontakty na jiné kolegy a kolegyně (2 900 terapeutů a terapeutek napříč obory i regiony) najdete na webu České asociace pro psychoterapii:\",\"vzhled\":{\"text\":{\"barva\":\"#313b39\"}}},{\"druh\":\"tlacitko\",\"styl\":\"odkaz\",\"label\":\"https://czap.cz/\",\"url\":\"https://czap.cz/adresar\"},{\"druh\":\"text\",\"text\":\"Kontakty na další průvodce a průvodkyně Práce v hliněném poli®:\",\"vzhled\":{\"text\":{\"barva\":\"#313b39\"}}},{\"druh\":\"tlacitko\",\"styl\":\"odkaz\",\"label\":\"https://www.caphp.cz/\",\"url\":\"https://www.caphp.cz/seznam_clenu/\"},{\"druh\":\"text\",\"text\":\"Kontakt na anonymní, non stop linky zdarma najdete tady:\"},{\"druh\":\"tlacitko\",\"styl\":\"odkaz\",\"label\":\"https://nevypustdusi.cz/\",\"url\":\"https://nevypustdusi.cz/kde-hledat-pomoc/\"},{\"druh\":\"mezera\",\"vyska\":40},{\"druh\":\"text\",\"text\":\"Mne nejlépe zastihnete přes WhatsApp nebo email.\"}]"
